@@ -128,7 +128,7 @@ await runBars({
 
     // Volatility leg entry: 20-bar average range at least 1.34x the 100-bar
     // average range and 20-bar momentum above +11bps; buy the strongest.
-    if (legSymbol === null && legPending === null && bar >= SLEEVE_BAR + 1 && bar >= legCooldownUntil) {
+    if (legSymbol === null && legPending === null && bar >= SLEEVE_BAR + 1 && bar >= legCooldownUntil && bar <= EXIT_BAR - 30) {
       let best: string | null = null;
       let bestMom = 0.0011;
       for (const symbol of LEG_SYMBOLS) {
